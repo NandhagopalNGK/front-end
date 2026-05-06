@@ -1,0 +1,131 @@
+/* Root variables for light & dark mode */
+:root {
+  --primary-color: #4cafef;
+  --secondary-color: #ff9800;
+  --bg-light: #f9f9f9;
+  --bg-dark: #1e1e1e;
+  --text-light: #333;
+  --text-dark: #f1f1f1;
+  --border-radius: 8px;
+  --transition-speed: 0.3s;
+}
+
+/* Dark mode support */
+[data-theme="dark"] {
+  --bg-light: var(--bg-dark);
+  --text-light: var(--text-dark);
+}
+
+/* Payment Page Container */
+.payment-page {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  background: var(--bg-light);
+  color: var(--text-light);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: background var(--transition-speed), color var(--transition-speed);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Heading */
+.payment-page h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* Radio buttons */
+.payment-page label {
+  display: block;
+  margin: 12px 0;
+  cursor: pointer;
+  font-size: 16px;
+  transition: color var(--transition-speed);
+}
+
+.payment-page input[type="radio"] {
+  margin-right: 8px;
+  accent-color: var(--primary-color);
+}
+
+/* Card input */
+.payment-page input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  transition: border var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.payment-page input[type="text"]:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 6px rgba(76, 175, 239, 0.5);
+  outline: none;
+}
+
+/* Pay button */
+.payment-page button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background var(--transition-speed), transform var(--transition-speed);
+}
+
+.payment-page button:hover {
+  background: var(--secondary-color);
+  transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .payment-page {
+    margin: 20px;
+    padding: 15px;
+  }
+
+  .payment-page h2 {
+    font-size: 20px;
+  }
+
+  .payment-page button {
+    font-size: 14px;
+  }
+}
+
+/* Spinner style */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Disabled button style */
+.payment-page button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

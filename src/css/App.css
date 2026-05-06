@@ -1,0 +1,21 @@
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.main-content {
+  flex: 1; /* push footer down */
+}
+
+.footer {
+  background: #0078d7;
+  color: #fff;
+  padding: 15px 20px;
+  text-align: center;
+}

@@ -1,0 +1,145 @@
+:root {
+  --primary: #0ea5e9;
+  --primary-light: #38bdf8;
+  --primary-dark: #0284c7;
+  --text-dark: #0f172a;
+  --text-light: #374151;
+  --danger: #ef4444;
+  --gray: #9ca3af;
+  --bg-light: #f8fafc;
+  --white: #fff;
+
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  --shadow-lg: 0 6px 16px rgba(0,0,0,0.2);
+
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  --primary: #3b82f6;
+  --primary-light: #60a5fa;
+  --primary-dark: #1e40af;
+  --text-dark: #f9fafb;
+  --text-light: #d1d5db;
+  --danger: #f87171;
+  --gray: #6b7280;
+  --bg-light: #1f2937;
+  --white: #111827;
+}
+
+/* Page */
+.transactions-page {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--bg-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.transactions-page h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--primary-dark);
+  font-size: 2rem;
+  animation: slideDown 0.8s ease;
+}
+
+/* Transaction List */
+.transactions-page ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.transaction-card {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: slideUp 0.6s ease;
+}
+
+.transaction-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.transaction-card p {
+  margin: 0.3rem 0;
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  animation: pulseBadge 1.2s infinite;
+}
+
+.status-pending {
+  background: var(--gray);
+  color: var(--white);
+}
+
+.status-completed {
+  background: #22c55e;
+  color: var(--white);
+}
+
+.status-cancelled {
+  background: var(--danger);
+  color: var(--white);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseBadge {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .transactions-page {
+    padding: 1rem;
+    margin: 1rem;
+  }
+
+  .transactions-page h2 {
+    font-size: 1.5rem;
+  }
+
+  .transaction-card {
+    padding: 0.8rem;
+  }
+
+  .transaction-card p {
+    font-size: 0.9rem;
+  }
+}
